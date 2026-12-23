@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}body{margin:0}[hidden]{display:none!important}</style>
+<title>Flipbook Frame Lab</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232a303a'/%3E%3Crect x='10' y='20' width='44' height='34' rx='3' fill='%23fdfdfb'/%3E%3Cg fill='%23b9c0ca'%3E%3Crect x='13' y='10' width='10' height='5' rx='2.5'/%3E%3Ccircle cx='32' cy='12.5' r='4'/%3E%3Crect x='41' y='10' width='10' height='5' rx='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke-width='3.5'%3E%3Ccircle cx='25' cy='37' r='9' stroke='%23e0362c' opacity='.4'/%3E%3Ccircle cx='39' cy='37' r='9' stroke='%231f62c9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<main class="app">
+  <div class="bar" role="toolbar" aria-label="Alat gambar">
+    <h1>Flipbook Frame Lab</h1>
+    <div class="group">
+      <button id="brush" aria-pressed="true" title="Kuas (B)">Kuas</button>
+      <button id="eraser" aria-pressed="false" title="Penghapus (E)">Penghapus</button>
+    </div>
+    <div class="group" id="colors" aria-label="Warna pensil"></div>
+    <label>Ukuran <input type="range" id="size" min="1" max="60" value="5"><output id="sizeOut"></output></label>
+    <div class="group">
+      <button id="undo" title="Ctrl+Z">Urungkan</button>
+      <button id="redo" title="Ctrl+Shift+Z">Ulangi</button>
+      <button id="clear">Bersihkan frame</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="sheet">
+      <div class="pegs" aria-hidden="true"><i></i><i></i><i></i></div>
+      <canvas id="board" aria-label="Kanvas gambar"></canvas>
+    </div>
+  </div>
+
+  <div class="bar" role="toolbar" aria-label="Kontrol timeline">
+    <div class="group">
+      <button id="play" class="primary" title="Spasi">▶ Putar</button>
+      <label>FPS <input type="range" id="fps" min="4" max="24" value="12"><output id="fpsOut"></output></label>
+    </div>
+    <div class="group">
+      <button id="add" title="N">+ Frame</button>
+      <button id="dup" title="D">Duplikasi</button>
+      <button id="del" class="danger">Hapus frame</button>
+    </div>
+    <div class="group">
+      <label title="O"><input type="checkbox" id="onPrev" checked> Onion sebelumnya (merah)</label>
+      <label><input type="checkbox" id="onNext"> berikutnya (biru)</label>
+      <label>Tebal <input type="range" id="onAlpha" min="10" max="60" value="28" aria-label="Kepekatan onion skin"></label>
+    </div>
+    <div class="group">
+      <select id="scale" aria-label="Resolusi ekspor"><option value="1">800×450 per frame</option><option value="2" selected>1600×900 per frame</option></select>
+      <label><input type="checkbox" id="transparent"> Latar transparan</label>
+      <button id="export" class="primary">Ekspor Sprite Sheet PNG</button>
+      <button id="reset" class="danger">Reset draft</button>
+    </div>
+  </div>
+
+  <div class="strip" id="strip" aria-label="Timeline frame"></div>
+  <div class="status" id="status" role="status">Memuat draft…</div>
+  <div class="preview" id="preview" hidden><img id="previewImg" alt="Pratinjau sprite sheet"><span>Tekan lama atau klik kanan gambar untuk menyimpan.</span><button id="closePreview">Tutup</button></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
